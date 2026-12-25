@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | RALH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <h1>RALH Admin Dashboard</h1>
+        <button id="admin-logout">Logout</button>
+    </header>
+
+    <main class="admin-dashboard">
+
+        <section class="admin-section">
+            <h2>Property Management</h2>
+            <p>Add and manage property listings.</p>
+
+            <button id="show-property-form">Add New Property</button>
+
+            <div id="property-form-container" hidden>
+                <h3>New Property</h3>
+
+                <form id="add-property-form">
+                    <input type="text" id="property-title" placeholder="Property title" required>
+
+                    <select id="property-type" required>
+                        <option value="">Select property type</option>
+                        <option value="Land for Sale">Land for Sale</option>
+                        <option value="House for Sale">House for Sale</option>
+                        <option value="House for Rent">House for Rent</option>
+                    </select>
+
+                    <input type="text" id="property-location" placeholder="
+                        Location" required>
+
+                    <input type="number" id="property-price" placeholder="Price in GH₵" min="0" required>
+
+                    <textarea id="property-description" placeholder="Property description" required></textarea>
+
+                    <input type="number" id="property-bedrooms" placeholder="Number of bedrooms">
+
+                    <input type="number" id="property-bathrooms" placeholder="Number of bathrooms">
+
+                    <input type="text" id="property-land-size" placeholder="Land size (if applicable)">
+
+                    <button type="submit">Save Property</button>
+                </form>
+            </div>
+
+            <label for="property-photos">Property Photos</label>
+            <input type="file" id="property-photos" accept="image/*" multiple>
+
+            <div id="property-image-preview" class="image-preview"></div>
+
+            <p>Select multiple photos. The first photo will be the main property image.</p>
+
+
+            <div id="admin-properties">
+                Loading properties...
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Viewing Requests</h2>
+            <p>Review and manage customer booking requests.</p>
+
+            <div id="admin-bookings">
+                Loading bookings...
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

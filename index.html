@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RALH | Rich Affordable And Luxury Homes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">RALH</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#properties" class="nav-button">Explore Properties</a>
+                <a href="admin-login.html" class="admin-nav-link">Admin Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Where Luxury Meets Affordability</h1>
+                <p>Discover quality lands and homes in Ghana.</p>
+                <a href="#properties" class="hero-button">Explore Properties</a>
+            </div>
+        </section>
+
+        <section id="properties" class="properties">
+            <h2>Explore Our Properties</h2>
+            <p>Find the right property for your needs.</p>
+
+            <div class="property-categories">
+                <button type="button" class="category-card" data-property-filter="Land for Sale">
+                    <h3>Land for Sale</h3>
+                    <p>Find land for your next investment.</p>
+                </button>
+
+                <button type="button" class="category-card" data-property-filter="House for Sale">
+                    <h3>Houses for Sale</h3>
+                    <p>Discover houses available for purchase.</p>
+                </button>
+
+                <button type="button" class="category-card" data-property-filter="House for Rent">
+                    <h3>Houses for Rent</h3>
+                    <p>Find a comfortable place to live.</p>
+                </button>
+            </div>
+        </section>
+
+        <section id="featured" class="featured">
+
+            <h2>Featured Properties</h2>
+            <p>Explore some of our available property opportunities.</p>
+            <p>Tap any property to see more photos and book a viewing.</p>
+
+            <!-- PROPERTY SEARCH AND FILTERS -->
+            <div class="property-filters">
+
+                <select id="filter-type">
+                    <option value="">All Property Types</option>
+                    <option value="Land for Sale">Land for Sale</option>
+                    <option value="House for Sale">Houses for Sale</option>
+                    <option value="House for Rent">Houses for Rent</option>
+                </select>
+
+                <input type="text" id="filter-location" placeholder="Search by location...">
+
+                <input type="number" id="filter-budget" placeholder="Maximum budget (GH₵)" min="0">
+
+                <button type="button" id="search-properties">
+                    Search Properties
+                </button>
+
+                <button type="button" id="reset-filters">
+                    Reset
+                </button>
+
+            </div>
+
+
+            <div class="property-container" id="property-container">
+                <p>Loading available properties...</p>
+            </div>
+
+        </section>
+
+        <section id="about" class="about">
+            <h2>About RALH</h2>
+            <h1>RALH – Rich Affordable and Luxury Homes</h1>
+            <h2>Making Property Ownership a Reality</h2>
+
+            <p>At RALH, we believe everyone deserves a place they can proudly call home. Whether you're buying your
+                first plot, settling your family, or growing your investment portfolio, we help you find property that
+                fits your goals and your budget.</p>
+
+            <p>From affordable land to premium residences and luxury homes, we connect you to genuine real estate
+                opportunities, handled with professionalism, honesty, and care.</p>
+
+            <p><b>Our mission is simple: to make owning property easier, safer, and within reach, so the value you build
+                    lasts for years to come.</b></p>
+
+            <p>We don't just sell property. We help you secure your future.</p>
+
+            <p>Rich Affordable And Luxury Homes connects customers with property opportunities in Ghana.</p>
+
+            <p>Our team is committed to helping clients explore property opportunities with confidence.</p>
+
+            <p><strong>RALH – Your Dream. Your Property. Your Future.</strong></p>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>Interested in a property? Contact the RALH team directly.</p>
+            <div class="contact-details">
+                <p><strong>Phone:</strong> <a href="tel:+233532847622">+233 53 284 7622</a></p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/233532847622" target="_blank" rel="noopener">Chat
+                        with us on WhatsApp</a></p>
+                <p><strong>Email:</strong> <a href="mailto:Richid502@gmail.com">Richid502@gmail.com</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 RALH. All Rights Reserved.</p>
+        <p>WHERE LUXURY MEETS AFFORDABILITY</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

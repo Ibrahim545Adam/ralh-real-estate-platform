@@ -1,0 +1,865 @@
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #17233d;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =================================
+   2. NAVIGATION
+================================= */
+
+header {
+    background-color: #0b1d3a;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #f5c542;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #f5c542;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-button,
+.hero-button {
+    display: inline-block;
+    background-color: #f5c542;
+    color: #0b1d3a;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 450px;
+    background:
+        linear-gradient(
+            rgba(11, 29, 58, 0.75),
+            rgba(11, 29, 58, 0.75)
+        ),
+        url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 50px 7%;
+}
+
+.hero-content {
+    color: white;
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+/* =================================
+   4. PROPERTY CATEGORIES
+================================= */
+
+.properties,
+.about,
+.contact {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.properties h2,
+.about h2,
+.contact h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.property-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.category-card {
+    padding: 35px 20px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    width: 100%;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.category-card h3 {
+    color: #0b1d3a;
+    margin-bottom: 12px;
+}
+
+
+/* =================================
+   5. FEATURED PROPERTY LISTINGS
+================================= */
+
+.featured {
+    padding: 70px 7%;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.featured h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #0b1d3a;
+}
+
+.featured > p {
+    color: #666;
+}
+
+.property-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.property-empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 42px 24px;
+    margin-top: 5px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    background: #f7f9fc;
+    text-align: center;
+}
+
+.property-empty-state h3 {
+    margin: 0 0 10px;
+    color: #0b1d3a;
+    font-size: 22px;
+}
+
+.property-empty-state p {
+    margin: 0;
+    color: #5f6b7a;
+    line-height: 1.6;
+}
+
+.property-card {
+    display: block;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+}
+
+.property-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.property-info {
+    padding: 20px;
+}
+
+.property-info span {
+    color: #b58a00;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.property-info h3 {
+    margin: 12px 0;
+    color: #0b1d3a;
+}
+
+.property-info p {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.property-info h4 {
+    color: #0b1d3a;
+}
+
+
+/* =================================
+   6. ABOUT AND CONTACT
+================================= */
+
+.about {
+    background-color: #f4f6fa;
+}
+
+.about p,
+.contact p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   7. PROPERTY DETAILS PAGE
+================================= */
+
+.property-details {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.property-details h1 {
+    color: #0b1d3a;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Property location */
+
+.property-details .property-location {
+    font-size: 18px;
+    font-weight: 600;
+    color: #555;
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   8. PROPERTY IMAGE GALLERY
+================================= */
+
+.property-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin: 25px 0 35px;
+    height: 420px;
+    position: relative;
+}
+
+.property-gallery > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.gallery-side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.gallery-side img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+/* =================================
+   9. PROPERTY DESCRIPTION
+================================= */
+
+.property-description {
+    position: relative;
+    z-index: 1;
+    background-color: #ffffff;
+    line-height: 1.8;
+    padding: 10px 0 40px;
+}
+
+.property-description h2 {
+    color: #0b1d3a;
+    font-size: 24px;
+    margin: 20px 0 12px;
+}
+
+.property-description p {
+    color: #444;
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   10. PROPERTY VIEWING BOOKING FORM
+================================= */
+
+.booking-section {
+    background-color: #f4f6fa;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 650px;
+    margin: 20px auto 60px;
+}
+
+.booking-section h2 {
+    color: #0b1d3a;
+    margin-bottom: 10px;
+}
+
+.booking-section p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+#booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#booking-form label {
+    font-weight: bold;
+    color: #0b1d3a;
+}
+
+#booking-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+#booking-form button {
+    background-color: #0b1d3a;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#booking-form button:hover {
+    background-color: #f5c542;
+    color: #0b1d3a;
+}
+
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    background-color: #0b1d3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   12. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Hero */
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    /* Categories */
+
+    .property-categories {
+        grid-template-columns: 1fr;
+    }
+
+    /* Featured properties */
+
+    .property-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Property gallery */
+
+    .property-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 260px 150px;
+        height: auto;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .property-gallery > img {
+        height: 260px;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 150px;
+        gap: 10px;
+    }
+
+    .gallery-side img {
+        height: 150px;
+    }
+
+    /* Property description */
+
+    .property-description {
+        padding-top: 5px;
+    }
+
+    .property-details h1 {
+        font-size: 26px;
+    }
+
+    /* Booking form */
+
+    .booking-section {
+        padding: 25px 18px;
+        margin: 20px;
+    }
+}
+
+
+/* =================================
+   13. SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 480px) {
+
+    .property-details {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .property-details h1 {
+        font-size: 24px;
+    }
+
+    .property-details .property-location {
+        font-size: 17px;
+    }
+
+    .property-gallery {
+        grid-template-rows: 230px 120px;
+    }
+
+    .property-gallery > img {
+        height: 230px;
+    }
+
+    .gallery-side {
+        grid-template-rows: 120px;
+    }
+
+    .gallery-side img {
+        height: 120px;
+    }
+
+    .property-description h2 {
+        font-size: 21px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+}
+
+
+/* FULL-SCREEN PROPERTY IMAGE VIEWER */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.lightbox-close:hover {
+    color: #f5c542;
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        padding: 10px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 18px;
+    }
+}
+
+
+/* RALH ADMIN LOGIN */
+
+.admin-login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #0b1d3a;
+}
+
+.admin-login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.admin-login-box h1 {
+    color: #0b1d3a;
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.admin-login-box > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.admin-login-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-login-box label {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.admin-login-box input {
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.admin-login-box button {
+    padding: 14px;
+    background: #f5c542;
+    color: #0b1d3a;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.admin-login-box button:hover {
+    background: #e5b52f;
+}
+
+.admin-login-box a {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #0b1d3a;
+    text-decoration: none;
+}
+
+#login-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   RALH ADMIN DASHBOARD
+======================================== */
+
+.admin-header {
+    background: #0b1d3a;
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-header h1 {
+    color: white;
+    margin: 0;
+}
+
+.admin-header button,
+.admin-dashboard button {
+    background: #f5c542;
+    color: #0b1d3a;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-dashboard {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.admin-section {
+    margin-bottom: 40px;
+}
+
+.admin-section h2 {
+    color: #0b1d3a;
+    margin-bottom: 10px;
+}
+
+.admin-property-card,
+.admin-booking-card {
+    background: white;
+    border: 1px solid #e2e5ea;
+    border-left: 5px solid #f5c542;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.admin-property-card h3,
+.admin-booking-card h3 {
+    color: #0b1d3a;
+    margin-bottom: 12px;
+}
+
+.admin-property-card p,
+.admin-booking-card p {
+    margin: 8px 0;
+    color: #444;
+}
+
+#property-form-container {
+    background: #f5f7fa;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+#add-property-form {
+    display: grid;
+    gap: 15px;
+}
+
+#add-property-form input,
+#add-property-form select,
+#add-property-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#add-property-form textarea {
+    min-height: 110px;
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        padding: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-dashboard {
+        margin-top: 25px;
+    }
+}
+
+
+/* ADMIN LOGIN NAVIGATION LINK */
+.admin-nav-link {
+    background: #f5c542;
+    color: #0b1d3a !important;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.admin-nav-link:hover {
+    background: #e5b52f;
+    transform: translateY(-2px);
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.image-preview img {
+    width: 110px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* RALH contact links */
+.contact-details {
+    margin-top: 24px;
+    line-height: 1.9;
+}
+
+.contact-details a {
+    color: #0b1d3a;
+    font-weight: 600;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}

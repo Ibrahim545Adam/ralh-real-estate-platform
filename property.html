@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | RALH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">RALH</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#properties">Properties</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="property-details" id="property-details">
+
+        <h1 id="property-title">Loading property...</h1>
+        <p class="property-location" id="property-location"></p>
+
+        <div class="property-gallery">
+            <img id="main-property-image" src="https://placehold.co/800x500?text=RALH+Property" alt="Property image">
+
+            <div class="gallery-side">
+                <img id="second-property-image" src="https://placehold.co/400x250?text=RALH+Property"
+                    alt="Additional property image">
+
+                <img id="third-property-image" src="https://placehold.co/400x250?text=RALH+Property"
+                    alt="Additional property image">
+            </div>
+        </div>
+
+        <div class="property-description">
+
+            <h2>Property Description</h2>
+            <p id="property-description">
+                Loading property description...
+            </p>
+
+            <h2>Property Information</h2>
+            <p id="property-type">Property Type: Loading...</p>
+            <p id="property-price">Price: Loading...</p>
+            <p id="property-bedrooms">Bedrooms: Not specified</p>
+            <p id="property-bathrooms">Bathrooms: Not specified</p>
+            <p id="property-land-size">Land Size: Not specified</p>
+
+            <a href="index.html#contact" class="hero-button">
+                Contact RALH
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FULL-SCREEN PROPERTY IMAGE VIEWER -->
+    <div class="lightbox" id="image-lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close image">
+            &times;
+        </button>
+
+        <img id="lightbox-image" src="" alt="Full-screen property image">
+    </div>
+
+    <section class="booking-section">
+        <h2>Book a Property Viewing</h2>
+        <p>Interested in this property? Request a viewing appointment.</p>
+
+        <form id="booking-form">
+            <input type="hidden" id="property-id" value="1">
+
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name" placeholder="Enter your full name" required>
+
+            <label for="customer-phone">Phone Number</label>
+            <input type="tel" id="customer-phone" placeholder="Enter your phone number" required>
+
+            <label for="customer-email">Email Address</label>
+            <input type="email" id="customer-email" placeholder="Enter your email address" required>
+
+            <label for="viewing-date">Preferred Viewing Date</label>
+            <input type="date" id="viewing-date" required>
+
+            <label for="viewing-time">Preferred Viewing Time</label>
+            <input type="time" id="viewing-time" required>
+
+            <button type="submit">Request Viewing</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 RALH. All Rights Reserved.</p>
+        <p>WHERE LUXURY MEETS AFFORDABILITY</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
