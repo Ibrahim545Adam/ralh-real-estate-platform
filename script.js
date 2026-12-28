@@ -404,6 +404,13 @@ async function loadPropertyDetails() {
             "Land Size: " + (property.land_size || "Not specified");
     }
 
+    // Prepare a WhatsApp message that identifies this exact property.
+    const whatsappContact = document.getElementById("contact-ralh-whatsapp");
+    if (whatsappContact) {
+        const message = `Hello RALH, I am interested in this property: ${property.title} (${property.location}). Please share more details.`;
+        whatsappContact.href = `https://wa.me/233532847622?text=${encodeURIComponent(message)}`;
+    }
+
     // Update booking property ID.
     const propertyIdInput =
         document.getElementById("property-id");
@@ -859,6 +866,30 @@ if (propertyPhotosInput && propertyImagePreview) {
 // UPLOAD PROPERTY PHOTOS TO SUPABASE
 // ========================================
 
+// Compress uploaded photos in the browser before sending them to storage.
+async function compressPropertyPhoto(file) {
+    const imageBitmap = await createImageBitmap(file);
+    const maxDimension = 1600;
+    const scale = Math.min(1, maxDimension / Math.max(imageBitmap.width, imageBitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(imageBitmap.width * scale);
+    canvas.height = Math.round(imageBitmap.height * scale);
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(imageBitmap, 0, 0, canvas.width, canvas.height);
+    imageBitmap.close();
+
+    let quality = 0.82;
+    let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
+    while (blob && blob.size > 200 * 1024 && quality > 0.35) {
+        quality -= 0.08;
+        blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
+    }
+    if (!blob) throw new Error("Could not process one of the selected photos.");
+    return blob;
+}
+
 async function uploadPropertyPhotos(propertyId, files) {
     const uploadedPaths = [];
     const uploadedUrls = [];
@@ -873,22 +904,19 @@ async function uploadPropertyPhotos(propertyId, files) {
                 throw new Error("Each photo must be 5MB or smaller.");
             }
 
-            const extension = file.name.split(".").pop().toLowerCase();
-
-            if (!["jpg", "jpeg", "png", "webp"].includes(extension)) {
-                throw new Error("Use JPG, PNG or WEBP photos.");
+            if (!file.type.startsWith("image/")) {
+                throw new Error("Please select valid image files.");
             }
 
-            const safeName =
-                `${Date.now()}-${index}.${extension}`;
-
+            const compressedPhoto = await compressPropertyPhoto(file);
+            const safeName = `${Date.now()}-${index}.webp`;
             const filePath = `${propertyId}/${safeName}`;
 
             const { error: uploadError } =
                 await supabaseClient.storage
                     .from("ralh-property-images")
-                    .upload(filePath, file, {
-                        contentType: file.type,
+                    .upload(filePath, compressedPhoto, {
+                        contentType: "image/webp",
                         upsert: false
                     });
 
