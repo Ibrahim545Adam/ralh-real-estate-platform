@@ -90,5 +90,8 @@ GitHub: https://github.com/Ibrahim545Adam
 Portfolio: https://ibrahim545adam.github.io/el-capitano-portfolio/
 
 ---
+## Website Preview
+
+![RALH Real Estate Platform Homepage](assets/screenshots/homepage.png)
 
 *Built with modern web technologies to support a better real estate experience in Ghana.*
