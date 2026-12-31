@@ -1,43 +1,94 @@
 # RALH Real Estate Platform
 
-**Developed by EL CAPITANO – Tech, Web & Solutions 🇬🇭**
+**A Modern Real Estate Management & Property Listing Platform**
 
-A modern real estate platform developed for **Rich Affordable And Luxury Homes (RALH)** in Accra, Ghana.
+Developed for **Rich Affordable And Luxury Homes (RALH)**, an Accra-based real estate business in Ghana.
 
-## Project Overview
+🌐 **Live Website:** https://ralhghana.netlify.app/
 
-RALH provides property sales, land sales, property management and real estate services. This platform provides an online presence where customers can explore available properties and submit booking or viewing requests.
+---
+
+## About the Project
+
+The RALH Real Estate Platform is a web-based solution designed to simplify property discovery, management and customer enquiries.
+
+The platform allows prospective clients to explore available properties, view property details and submit viewing requests.
+
+It also provides an administrative dashboard where authorized administrators can manage property listings, monitor enquiries and track website activity.
 
 ## Key Features
 
-- Responsive real estate website.
+### Public Website
+- Modern and responsive interface.
 - Property listings and detailed property pages.
-- Property viewing and booking requests.
-- WhatsApp customer contact integration.
+- Property viewing booking requests.
+- WhatsApp enquiry integration.
+- Property information and pricing displayed in Ghana Cedis (GHS).
+
+### Administrative Dashboard
 - Secure administrator authentication.
-- Admin dashboard for property management.
-- Property image uploads.
-- Supabase database integration.
-- Row Level Security (RLS).
+- Add, edit and delete property listings.
+- Upload and manage multiple property images.
+- View and manage property viewing requests.
+- Confirm or decline booking requests.
+- Website analytics and activity monitoring.
 
-## Technologies Used
+### Currency Management
+- Administrators can enter property prices in US Dollars (USD).
+- The platform converts prices into Ghana Cedis (GHS).
+- Public visitors see prices exclusively in Ghana Cedis.
+- Exchange rates can be managed manually.
 
-- HTML5
-- CSS3
-- JavaScript
-- Supabase
-- Git and GitHub
+### Analytics
+- Website page views.
+- Property viewing activity.
+- Customer enquiry interactions.
+- Dashboard analytics and activity summaries.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application functionality |
+| Supabase | Database, authentication and storage |
+| Netlify | Website hosting |
+| GitHub | Version control and source code management |
+
+## Project Structure
+
+```text
+ralh-real-estate-platform/
+│
+├── index.html
+├── property.html
+├── admin-login.html
+├── admin-dashboard.html
+├── style.css
+├── script.js
+├── .gitignore
+└── README.md
+```
+
+## Project Objectives
+
+- Improve property discovery for prospective buyers and renters.
+- Simplify property listing management.
+- Make property viewing requests easier to manage.
+- Provide administrators with useful website analytics.
+- Deliver a responsive and accessible user experience.
 
 ## Developer
 
 **EL CAPITANO – Tech, Web & Solutions**
 
-Frontend development, website solutions and digital services.
+Frontend Developer | Web Solutions
 
 GitHub: https://github.com/Ibrahim545Adam
 
-## Project Credits
+Portfolio: https://ibrahim545adam.github.io/el-capitano-portfolio/
 
-Designed and developed by EL CAPITANO for Rich Affordable And Luxury Homes (RALH).
+---
 
-© 2026 RALH. All rights reserved.
+*Built with modern web technologies to support a better real estate experience in Ghana.*
